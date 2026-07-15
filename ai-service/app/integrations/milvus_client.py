@@ -138,7 +138,7 @@ class MilvusVectorStore:
             ]
             schema = CollectionSchema(
                 fields=fields,
-                description=f"Business Integration {plan.object_type} hybrid vector collection",
+                description=f"EduNexus {plan.object_type} hybrid vector collection",
                 enable_dynamic_field=False,
             )
             collection = Collection(name=plan.name, schema=schema, using=self.alias)

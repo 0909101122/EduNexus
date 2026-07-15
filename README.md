@@ -1,6 +1,6 @@
-# 教育 AI 业务集成系统
+# EduNexus 智学中枢
 
-这是一个面向教育机构、学校、培训机构和应试类练习场景的多端学习平台。当前项目正在从老的单体 AI 调用方式，整理升级为“Java 业务主系统 + Python AI 能力中心”的双服务架构。
+EduNexus 是一个面向学校、教育机构、培训机构和应试练习场景的通用教育智能平台。项目采用“Java 业务主系统 + Python AI 能力中心”的双服务架构，默认不绑定模型供应商。
 
 ## 当前定位
 
@@ -15,10 +15,10 @@
 ## 推荐阅读顺序
 
 1. [项目结构规范](./docs/PROJECT-STRUCTURE-STANDARD.md)
-2. [AI 能力中心技术选型](./docs/TECH-STACK-AI.md)
-3. [Python AI Service 架构设计](./docs/AI-SERVICE-ARCHITECTURE.md)
-4. [历史文档压缩摘要](./docs/legacy/LEGACY-COMPRESSED-NOTES.md)
-5. [老业务架构压缩摘要](./docs/legacy/LEGACY-ARCHITECTURE-AND-BUSINESS-SUMMARY.md)
+2. [开发与启动指南](./docs/GETTING-STARTED.md)
+3. [AI 能力中心技术选型](./docs/TECH-STACK-AI.md)
+4. [Python AI Service 架构设计](./docs/AI-SERVICE-ARCHITECTURE.md)
+5. [AI Demo API](./docs/api/AI-DEMO-API.md)
 
 ## 本地启动
 
@@ -68,3 +68,15 @@ pnpm dev:ele
 - Redis：缓存、推荐候选池、任务状态和限流。
 - Python AI Service：统一承接 OCR 后处理、RAG、推荐、Agent 和模型适配。
 - LLM：不在代码层绑定固定供应商，使用配置化 OpenAI-compatible 接口。
+
+## 当前可用能力
+
+- 无模型题目结构化规则服务；
+- 候选知识点关键词匹配；
+- 可解释的低延迟推荐排序；
+- 教师端与家长端模板分析；
+- Java 到 Python 的统一 Demo 网关；
+- 请求追踪、服务令牌、健康检查和 Prometheus 指标；
+- Docker Compose、GitHub Actions 和分层依赖。
+
+完整 Demo 请求见 `ai-service/examples/demo_request.json`。

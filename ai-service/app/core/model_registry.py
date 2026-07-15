@@ -5,6 +5,8 @@ from pathlib import Path
 
 from app.core.config import settings
 
+APP_ROOT = Path(__file__).resolve().parents[2]
+
 
 MODEL_ASSET_FILENAMES = {
     "config.json",
@@ -32,11 +34,12 @@ class ModelSpec:
 
     @property
     def absolute_path(self) -> Path:
-        return Path(self.path).resolve()
+        model_path = Path(self.path)
+        return model_path.resolve() if model_path.is_absolute() else (APP_ROOT / model_path).resolve()
 
     @property
     def assets_ready(self) -> bool:
-        model_dir = Path(self.path)
+        model_dir = self.absolute_path
         if not model_dir.exists() or not model_dir.is_dir():
             return False
         return any((model_dir / filename).exists() for filename in MODEL_ASSET_FILENAMES)

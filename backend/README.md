@@ -1,4 +1,4 @@
-# Java 后端服务
+# EduNexus Java 后端
 
 `backend/` 是教育业务主系统，负责稳定、可审计、强一致的业务数据和权限流程。AI 相关能力逐步迁移到 `ai-service/`，Java 后端只通过内部接口调用 AI Service，不再把 OCR、题目结构化、推荐模型和 Agent 编排直接写在业务服务里。
 
@@ -23,6 +23,9 @@ Python AI Service 负责：
 - 教师、学生、家长 Agent。
 
 ## 启动
+
+启动前至少配置 `JWT_SECRET`。需要调用 Python 时同时配置 `AI_SERVICE_ENABLED=true`、
+`AI_SERVICE_BASE_URL` 和可选的 `AI_SERVICE_TOKEN`。
 
 ```bash
 cd backend
@@ -84,4 +87,3 @@ service/
 ```
 
 Java 只关心“发起任务、查询状态、接收结构化结果、人工确认后入库”，模型选择、Prompt、RAG、Agent 状态机都放到 `ai-service/`。
-

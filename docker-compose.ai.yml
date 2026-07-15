@@ -1,6 +1,49 @@
-version: '3.8'
-
 services:
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+      args:
+        REQUIREMENTS_FILE: requirements-infra.txt
+    container_name: edunexus-ai-service
+    environment:
+      APP_NAME: EduNexus AI Service
+      APP_ENV: docker
+      APP_DEBUG: "false"
+      ENABLE_DOCS: "true"
+      LOG_LEVEL: INFO
+      CORS_ORIGINS: ${AI_CORS_ORIGINS:-*}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-}
+      POSTGRES_ENABLED: "false"
+      REDIS_ENABLED: "false"
+      NEO4J_ENABLED: "false"
+      MILVUS_ENABLED: "true"
+      MILVUS_HOST: milvus
+      MILVUS_PORT: 19530
+      MINIO_ENABLED: "true"
+      MINIO_ENDPOINT: ai-minio:9000
+      MINIO_ACCESS_KEY: ${AI_MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${AI_MINIO_SECRET_KEY:-minioadmin}
+      ENABLE_LLM: "false"
+      AI_TRAINING_PERSISTENCE_ENABLED: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - milvus
+    networks:
+      - business-ai-network
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/ready')"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
   ai-etcd:
     image: quay.io/coreos/etcd:v3.5.14
     container_name: business-ai-etcd
@@ -20,8 +63,8 @@ services:
     image: minio/minio:latest
     container_name: business-ai-minio
     environment:
-      - MINIO_ACCESS_KEY=minioadmin
-      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_ROOT_USER=${AI_MINIO_ACCESS_KEY:-minioadmin}
+      - MINIO_ROOT_PASSWORD=${AI_MINIO_SECRET_KEY:-minioadmin}
     command: minio server /minio_data --console-address ":9001"
     ports:
       - "9010:9000"

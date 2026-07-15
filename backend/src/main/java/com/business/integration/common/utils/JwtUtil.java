@@ -21,7 +21,7 @@ import java.util.Map;
 @Component
 public class JwtUtil {
 
-  @Value("${jwt.secret:business-integration-secret-key-2025-hs512-requires-at-least-64-bytes-length-secret-key-for-security}")
+  @Value("${jwt.secret:}")
   private String secret;
 
   @Value("${jwt.expiration:604800}")
@@ -54,7 +54,7 @@ public class JwtUtil {
     Date now = new Date();
     Date expirationDate = new Date(now.getTime() + expiration * 1000);
 
-    SecretKey key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+    SecretKey key = getSigningKey();
 
     return Jwts.builder()
         .claims(claims)
@@ -139,7 +139,7 @@ public class JwtUtil {
    * @return Claims
    */
   private Claims getClaimsFromToken(String token) {
-    SecretKey key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+    SecretKey key = getSigningKey();
     return Jwts.parser()
         .verifyWith(key)
         .build()
@@ -154,5 +154,12 @@ public class JwtUtil {
    */
   public Long getExpiration() {
     return expiration;
+  }
+
+  private SecretKey getSigningKey() {
+    if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 64) {
+      throw new IllegalStateException("JWT_SECRET 未配置或长度不足 64 字节");
+    }
+    return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
   }
 }

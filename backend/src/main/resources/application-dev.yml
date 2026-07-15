@@ -7,9 +7,9 @@ spring:
   
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/business_integration?currentSchema=business&timezone=Asia/Shanghai
-    username: business_user
-    password: business_password
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/business_integration?currentSchema=business&timezone=Asia/Shanghai}
+    username: ${DB_USERNAME:business_user}
+    password: ${DB_PASSWORD:}
     hikari:
       minimum-idle: 5
       maximum-pool-size: 20
@@ -22,9 +22,9 @@ spring:
   
   data:
     redis:
-      host: localhost
-      port: 6379
-      password:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
       database: 0
       timeout: 3000ms
       lettuce:
@@ -35,22 +35,22 @@ spring:
           min-idle: 0
   
   neo4j:
-    uri: bolt://localhost:7687
+    uri: ${NEO4J_URI:bolt://localhost:7687}
     authentication:
-      username: neo4j
-      password: 12345678
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD:}
 
 minio:
-  endpoint: http://localhost:9000
-  access-key: minioadmin
-  secret-key: minioadmin
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:}
+  secret-key: ${MINIO_SECRET_KEY:}
   bucket-name: business-files
   public-bucket: business-public
 
 # JWT 配置（直接在根级别，与 JwtUtil @Value 匹配）
 jwt:
   # HS512 需要至少 512 位（64 字节）的密钥
-  secret: business-integration-secret-key-2025-hs512-requires-at-least-64-bytes-length-secret-key-for-security
+  secret: ${JWT_SECRET:}
   expiration: 2592000  # 30 天 (30 * 24 * 60 * 60 秒) - 测试时使用较长期限
 
 business:
@@ -61,7 +61,7 @@ business:
     allowed-extensions: jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,rar
   
   security:
-    jwt-secret: your-secret-key-change-this-in-production
+    jwt-secret: ${JWT_SECRET:}
     jwt-expiration: 2592000  # 30 天 (30 * 24 * 60 * 60) - 开发环境延长有效期
   
   ai:

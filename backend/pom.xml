@@ -15,8 +15,8 @@
     <groupId>com.business</groupId>
     <artifactId>business-integration</artifactId>
     <version>1.0.0</version>
-    <name>business-integration</name>
-    <description>业务集成系统</description>
+    <name>EduNexus Backend</name>
+    <description>EduNexus 智学中枢业务主系统</description>
     
     <properties>
         <java.version>17</java.version>

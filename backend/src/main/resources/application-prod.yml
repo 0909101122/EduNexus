@@ -1,7 +1,7 @@
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://${DB_HOST:prod-db-server}:${DB_PORT:5432}/${DB_NAME:business_integration}
+    url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     hikari:
@@ -47,8 +47,8 @@ business:
   ai:
     enabled: ${AI_ENABLED:false}
     model: ${AI_MODEL:}
-    api-key: ${AI_API_KEY}
-    api-url: ${AI_API_URL}
+    api-key: ${AI_API_KEY:}
+    api-url: ${AI_API_URL:}
 
 logging:
   level:

@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * Java 主系统访问 Python AI Service 的统一客户端。
@@ -44,10 +45,12 @@ public class AiServiceClient {
         }
 
         try {
-            HttpResponse response = HttpRequest.get(buildUrl("/api/v1/health"))
-                    .timeout(getTimeoutMs())
-                    .execute();
-            return response.isOk() && response.body() != null && response.body().contains("\"status\":\"ok\"");
+            HttpRequest request = HttpRequest.get(buildUrl("/api/v1/health"))
+                    .timeout(getTimeoutMs());
+            applyCommonHeaders(request);
+            HttpResponse response = request.execute();
+            return response.isOk()
+                    && StrUtil.equals("ok", JSONUtil.parseObj(response.body()).getStr("status"));
         } catch (Exception e) {
             log.warn("Python AI Service 健康检查失败: {}", e.getMessage());
             return false;
@@ -64,6 +67,10 @@ public class AiServiceClient {
 
     public RecommendationRankResponse rankRecommendations(RecommendationRankRequest request) {
         return post("/api/v1/recommendations/rank", request, RecommendationRankResponse.class);
+    }
+
+    public AiDemoResponse runDemo(AiDemoRequest request) {
+        return post("/api/v1/demo/run", request, AiDemoResponse.class);
     }
 
     public FeedbackCollectResponse collectQuestionStructureFeedback(QuestionStructureFeedbackRequest request) {
@@ -85,11 +92,12 @@ public class AiServiceClient {
 
         String url = buildUrl(path);
         try {
-            HttpResponse response = HttpRequest.post(url)
+            HttpRequest request = HttpRequest.post(url)
                     .header("Content-Type", "application/json")
                     .body(JSONUtil.toJsonStr(payload))
-                    .timeout(getTimeoutMs())
-                    .execute();
+                    .timeout(getTimeoutMs());
+            applyCommonHeaders(request);
+            HttpResponse response = request.execute();
 
             String body = response.body();
             if (!response.isOk()) {
@@ -115,6 +123,13 @@ public class AiServiceClient {
 
     private int getTimeoutMs() {
         return Math.max(properties.getConnectTimeoutMs(), properties.getReadTimeoutMs());
+    }
+
+    private void applyCommonHeaders(HttpRequest request) {
+        request.header("X-Request-ID", UUID.randomUUID().toString());
+        if (StrUtil.isNotBlank(properties.getServiceToken())) {
+            request.header("X-Service-Token", properties.getServiceToken());
+        }
     }
 
     private String abbreviate(String value) {
@@ -146,6 +161,7 @@ public class AiServiceClient {
 
     @Data
     public static class StructuredQuestion {
+        private Integer source_index;
         private String question_content;
         private String question_type;
         private List<String> options = new ArrayList<>();
@@ -154,12 +170,17 @@ public class AiServiceClient {
         private List<Map<String, Object>> knowledge_points = new ArrayList<>();
         private Integer difficulty_level;
         private Integer estimated_duration_seconds;
+        private Double confidence;
+        private Boolean needs_review;
         private Map<String, Object> raw;
     }
 
     @Data
     public static class QuestionStructureResponse extends BaseResponse {
         private List<StructuredQuestion> questions = new ArrayList<>();
+        private String processing_mode;
+        private Boolean fallback_required;
+        private List<String> warnings = new ArrayList<>();
     }
 
     @Data
@@ -171,6 +192,7 @@ public class AiServiceClient {
         private String grade;
         private String exam_type;
         private Integer candidate_limit = 10;
+        private List<Map<String, Object>> knowledge_candidates = new ArrayList<>();
     }
 
     @Data
@@ -185,6 +207,8 @@ public class AiServiceClient {
     @Data
     public static class KnowledgeLinkResponse extends BaseResponse {
         private List<KnowledgeCandidate> candidates = new ArrayList<>();
+        private String processing_mode;
+        private Boolean requires_manual_review;
     }
 
     @Data
@@ -194,6 +218,7 @@ public class AiServiceClient {
         private String subject;
         private String grade;
         private List<String> candidate_question_ids = new ArrayList<>();
+        private Map<String, Object> candidate_features = new HashMap<>();
         private Map<String, Object> context = new HashMap<>();
         private Integer timeout_ms = 300;
     }
@@ -202,7 +227,35 @@ public class AiServiceClient {
     public static class RecommendationRankResponse extends BaseResponse {
         private List<String> ranked_question_ids = new ArrayList<>();
         private Map<String, Double> scores = new HashMap<>();
+        private Map<String, Map<String, Double>> score_details = new HashMap<>();
+        private String processing_mode;
         private Boolean fallback_required;
+    }
+
+    @Data
+    public static class AiDemoRequest {
+        private String tenant_id;
+        private String student_id;
+        private String subject;
+        private String grade;
+        private String exam_type;
+        private String markdown;
+        private Map<String, Object> mineru_json;
+        private List<Map<String, Object>> knowledge_candidates = new ArrayList<>();
+        private List<Map<String, Object>> recommendation_candidates = new ArrayList<>();
+        private Map<String, Object> student_profile = new HashMap<>();
+    }
+
+    @Data
+    public static class AiDemoResponse extends BaseResponse {
+        private String processing_mode;
+        private Map<String, Object> question_structure = new HashMap<>();
+        private List<Map<String, Object>> knowledge_links = new ArrayList<>();
+        private Map<String, Object> recommendation;
+        private Map<String, Object> teacher_report;
+        private Map<String, Object> parent_report;
+        private Map<String, Object> persistence_payload = new HashMap<>();
+        private Boolean manual_review_required;
     }
 
     @Data

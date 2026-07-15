@@ -1,4 +1,4 @@
-# Business Integration AI Service
+# EduNexus AI Service
 
 Python AI Service 是业务集成系统的智能能力中心，负责文档解析、题目结构化、知识点链接、向量检索、推荐模型和 Agent 工作流。
 
@@ -14,10 +14,12 @@ copy .env.example .env
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-健康检查：
+健康检查与接口文档：
 
 ```bash
-curl http://localhost:8000/api/v1/health
+curl http://localhost:8000/api/v1/health/live
+curl http://localhost:8000/api/v1/health/ready
+# OpenAPI: http://localhost:8000/docs
 ```
 
 ## 2. 基础设施
@@ -25,11 +27,12 @@ curl http://localhost:8000/api/v1/health
 Milvus / Attu 可使用项目根目录的独立 Compose 启动：
 
 ```bash
-docker compose -f docker-compose.ai.yml up -d
+docker compose -f docker-compose.ai.yml up -d --build
 ```
 
 默认端口：
 
+- FastAPI: `localhost:8000`
 - Milvus: `localhost:19531`
 - Attu: `http://localhost:30000`
 - AI MinIO: `localhost:9010 / 9011`
@@ -54,8 +57,22 @@ app/models        本地模型与训练产物目录
 - 学生在线推荐必须短超时，可由 Java 规则推荐兜底。
 - Milvus 只保存向量索引和过滤元数据，不保存权威题目正文。
 - Neo4j 继续作为知识关系库，不作为业务主库。
+- `AI_SERVICE_TOKEN` 留空时由 Java 网络边界保护；配置后所有业务接口要求 `X-Service-Token`。
+- 每个响应返回 `X-Request-ID` 和 `X-Process-Time-Ms`，便于跨服务追踪。
 
-## 5. 当前接口状态
+## 5. 依赖分层
+
+默认安装不会下载模型依赖：
+
+| 文件 | 内容 |
+|---|---|
+| `requirements.txt` | 默认入口，引用轻量核心依赖 |
+| `requirements-core.txt` | FastAPI、配置、日志和监控 |
+| `requirements-infra.txt` | PostgreSQL、Redis、Neo4j、Milvus、MinIO |
+| `requirements-models.txt` | LangGraph、Embedding、Reranker、训练与文档解析 |
+| `requirements-dev.txt` | pytest、httpx 等开发测试依赖 |
+
+## 6. 当前接口状态
 
 当前阶段接口已经具备稳定入参/出参，重模型能力默认不启用：
 
@@ -82,7 +99,7 @@ app/models        本地模型与训练产物目录
 
 Demo 请求样例：`examples/demo_request.json`。完整说明见：`../docs/AI-DEMO-FLOW.md`。
 
-## 6. 模型目录约定
+## 7. 模型目录约定
 
 真实模型权重不提交到 Git，只提交模型说明文件。
 
@@ -98,7 +115,7 @@ app/models/
 
 `/api/v1/health` 会返回模型位点和权重就绪状态，便于部署时检查。
 
-## 7. 向量库规划
+## 8. 向量库规划
 
 第一阶段 Milvus 使用 3 个 Collection：
 
@@ -125,7 +142,7 @@ VECTOR_RERANK_ENABLED=true
 - Milvus collection 初始化可以单独执行，不依赖本地模型是否存在。
 - 后续放入 BGE-M3 权重后，只需要在 `app/services/embedding_service.py` 接入真实 encode 逻辑。
 
-## 8. 训练框架
+## 9. 训练框架
 
 当前已经预留通用训练框架：
 

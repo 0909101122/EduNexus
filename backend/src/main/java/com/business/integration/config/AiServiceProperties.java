@@ -26,6 +26,11 @@ public class AiServiceProperties {
     private String baseUrl = "http://localhost:8000";
 
     /**
+     * 可选的服务间认证令牌，对应 Python 侧 X-Service-Token。
+     */
+    private String serviceToken;
+
+    /**
      * 连接超时时间，单位毫秒。
      */
     private int connectTimeoutMs = 3000;

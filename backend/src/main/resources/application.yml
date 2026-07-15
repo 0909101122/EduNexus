@@ -1,9 +1,9 @@
 spring:
   application:
-    name: business-integration
+    name: edunexus-backend
   
   profiles:
-    active: dev
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   
   servlet:
     multipart:
@@ -14,7 +14,7 @@ spring:
   
   jackson:
     time-zone: GMT+8
-    date-format: yyyy-MM-DD HH:mm:ss
+    date-format: yyyy-MM-dd HH:mm:ss
     default-property-inclusion: non_null
     serialization:
       write-dates-as-timestamps: false
@@ -33,7 +33,7 @@ spring:
         thread-name-prefix: "scheduled-task-"
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
   servlet:
     encoding:
       charset: UTF-8
@@ -43,7 +43,7 @@ server:
 # ⚠️ 配置项 2：应用层自定义文件上传限制
 file:
   upload:
-    base-path: ${UPLOAD_BASE_PATH:C:/Users/TextLi/business-integration-uploads}
+    base-path: ${UPLOAD_BASE_PATH:./data/uploads}
     # ⭐ 说明：
     # - 使用环境变量 UPLOAD_BASE_PATH 或默认用户主目录下的 business-integration-uploads
     # - 自动使用绝对路径，确保 Spring Boot 能正确访问文件
@@ -90,13 +90,14 @@ mineru:
 ai-service:
   enabled: ${AI_SERVICE_ENABLED:false}
   base-url: ${AI_SERVICE_BASE_URL:http://localhost:8000}
+  service-token: ${AI_SERVICE_TOKEN:}
   connect-timeout-ms: ${AI_SERVICE_CONNECT_TIMEOUT_MS:3000}
   read-timeout-ms: ${AI_SERVICE_READ_TIMEOUT_MS:30000}
   fallback-to-java: ${AI_SERVICE_FALLBACK_TO_JAVA:true}
 
 # JWT Configuration
 jwt:
-  secret: business-integration-secret-key-2025-very-long-secret-key-for-jwt-token
+  secret: ${JWT_SECRET:}
   expiration: 86400
 
 mybatis-plus:

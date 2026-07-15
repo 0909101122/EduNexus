@@ -2,6 +2,7 @@
 node_modules/
 **/node_modules/
 .pnpm-store/
+.venv/
 
 # Logs
 logs/
@@ -42,6 +43,9 @@ coverage/
 # Temporary files
 *.tmp
 .cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 *.bak
 *.rar
 *.zip
