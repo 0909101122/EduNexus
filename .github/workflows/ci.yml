@@ -56,6 +56,8 @@ jobs:
         run: pytest -q
       - name: Compile Python source
         run: python -m compileall -q app tests
+      - name: Build lightweight AI Service image
+        run: docker build --build-arg REQUIREMENTS_FILE=requirements.txt -t edunexus-ai-service:ci .
 
   backend:
     runs-on: ubuntu-latest
