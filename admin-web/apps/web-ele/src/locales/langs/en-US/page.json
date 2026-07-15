@@ -1,0 +1,35 @@
+{
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "codeLogin": "Code Login",
+    "qrcodeLogin": "Qr Code Login",
+    "forgetPassword": "Forget Password"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "analytics": "Analytics",
+    "workspace": "Workspace"
+  },
+  "preferences": {
+    "title": "Preferences"
+  },
+  "settings": {
+    "title": "System Configuration",
+    "system": "System Settings",
+    "aiProvider": "AI Provider"
+  },
+  "questionBank": {
+    "title": "Question Bank",
+    "list": "Question List",
+    "import": "Question Import",
+    "knowledgePoint": "Knowledge Point List",
+    "statistics": "Statistics"
+  },
+  "teaching": {
+    "title": "Teaching Config",
+    "termConfig": "Academic Term Calendar",
+    "dailyPractice": "Daily Practice",
+    "chapterSchedule": "Chapter Schedule"
+  }
+}

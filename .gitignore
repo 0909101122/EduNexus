@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+**/node_modules/
+.pnpm-store/
+
+# Logs
+logs/
+*.log
+*.log.*
+hs_err_pid*.log
+
+# IDE
+.vscode/
+.idea/
+.cursor/
+.claude/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env.local
+
+# Build
+dist/
+build/
+target/
+.nitro/
+.output/
+.vite/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Temporary files
+*.tmp
+.cache/
+*.bak
+*.rar
+*.zip
+*.csv
+compile_error.txt
+
+# Runtime data
+uploads/
+tmp/
+__pycache__/
+*.py[cod]
+

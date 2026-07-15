@@ -1,0 +1,336 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: $font-size-md;
+  color: $text-color;
+  background-color: $bg-color-page;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+  border: none;
+}
+
+button {
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Page container
+.page-container {
+  min-height: 100vh;
+  background-color: $bg-color-page;
+
+  &--with-tabbar {
+    padding-bottom: 50px;
+  }
+}
+
+// Common utilities
+.text-primary {
+  color: $primary-color;
+}
+
+.text-success {
+  color: $success-color;
+}
+
+.text-warning {
+  color: $warning-color;
+}
+
+.text-danger {
+  color: $danger-color;
+}
+
+.text-info {
+  color: $info-color;
+}
+
+.text-muted {
+  color: $text-color-secondary;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.font-normal {
+  font-weight: normal;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Spacing utilities
+.mt-xs {
+  margin-top: $spacing-xs;
+}
+
+.mt-sm {
+  margin-top: $spacing-sm;
+}
+
+.mt-md {
+  margin-top: $spacing-md;
+}
+
+.mt-lg {
+  margin-top: $spacing-lg;
+}
+
+.mt-xl {
+  margin-top: $spacing-xl;
+}
+
+.mb-xs {
+  margin-bottom: $spacing-xs;
+}
+
+.mb-sm {
+  margin-bottom: $spacing-sm;
+}
+
+.mb-md {
+  margin-bottom: $spacing-md;
+}
+
+.mb-lg {
+  margin-bottom: $spacing-lg;
+}
+
+.mb-xl {
+  margin-bottom: $spacing-xl;
+}
+
+.ml-xs {
+  margin-left: $spacing-xs;
+}
+
+.ml-sm {
+  margin-left: $spacing-sm;
+}
+
+.ml-md {
+  margin-left: $spacing-md;
+}
+
+.ml-lg {
+  margin-left: $spacing-lg;
+}
+
+.ml-xl {
+  margin-left: $spacing-xl;
+}
+
+.mr-xs {
+  margin-right: $spacing-xs;
+}
+
+.mr-sm {
+  margin-right: $spacing-sm;
+}
+
+.mr-md {
+  margin-right: $spacing-md;
+}
+
+.mr-lg {
+  margin-right: $spacing-lg;
+}
+
+.mr-xl {
+  margin-right: $spacing-xl;
+}
+
+.pt-xs {
+  padding-top: $spacing-xs;
+}
+
+.pt-sm {
+  padding-top: $spacing-sm;
+}
+
+.pt-md {
+  padding-top: $spacing-md;
+}
+
+.pt-lg {
+  padding-top: $spacing-lg;
+}
+
+.pt-xl {
+  padding-top: $spacing-xl;
+}
+
+.pb-xs {
+  padding-bottom: $spacing-xs;
+}
+
+.pb-sm {
+  padding-bottom: $spacing-sm;
+}
+
+.pb-md {
+  padding-bottom: $spacing-md;
+}
+
+.pb-lg {
+  padding-bottom: $spacing-lg;
+}
+
+.pb-xl {
+  padding-bottom: $spacing-xl;
+}
+
+.pl-xs {
+  padding-left: $spacing-xs;
+}
+
+.pl-sm {
+  padding-left: $spacing-sm;
+}
+
+.pl-md {
+  padding-left: $spacing-md;
+}
+
+.pl-lg {
+  padding-left: $spacing-lg;
+}
+
+.pl-xl {
+  padding-left: $spacing-xl;
+}
+
+.pr-xs {
+  padding-right: $spacing-xs;
+}
+
+.pr-sm {
+  padding-right: $spacing-sm;
+}
+
+.pr-md {
+  padding-right: $spacing-md;
+}
+
+.pr-lg {
+  padding-right: $spacing-lg;
+}
+
+.pr-xl {
+  padding-right: $spacing-xl;
+}
+
+// Status badge
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: $font-size-xs;
+  border-radius: $border-radius-sm;
+
+  &--draft {
+    background-color: #f0f0f0;
+    color: #666;
+  }
+
+  &--submitted {
+    background-color: #e6f7ff;
+    color: #1890ff;
+  }
+
+  &--processing {
+    background-color: #fff7e6;
+    color: #fa8c16;
+  }
+
+  &--approved {
+    background-color: #f6ffed;
+    color: #52c41a;
+  }
+
+  &--rejected {
+    background-color: #fff1f0;
+    color: #f5222d;
+  }
+
+  &--completed {
+    background-color: #f0f5ff;
+    color: #597ef7;
+  }
+
+  &--cancelled {
+    background-color: #f5f5f5;
+    color: #8c8c8c;
+  }
+}
+
+// Safe area (for iPhone X+)
+@supports (bottom: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

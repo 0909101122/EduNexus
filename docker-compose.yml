@@ -1,0 +1,124 @@
+# 本地基础设施：Java 业务主系统依赖
+
+version: '3.8'
+
+services:
+  postgresql:
+    image: postgres:16-alpine
+    container_name: business-postgresql
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: business_integration
+      POSTGRES_USER: business_user
+      POSTGRES_PASSWORD: business_password
+      POSTGRES_INITDB_ARGS: --encoding=UTF-8 --lc-collate=C --lc-ctype=C
+      TZ: Asia/Shanghai
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
+      - ./deploy/postgresql/init:/docker-entrypoint-initdb.d:ro
+    restart: unless-stopped
+    networks:
+      - business-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U business_user -d business_integration"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: business-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - business-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  neo4j:
+    image: neo4j:5.15-community
+    container_name: business-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/12345678
+      NEO4J_dbms_memory_heap_initial__size: 512m
+      NEO4J_dbms_memory_heap_max__size: 2G
+      NEO4J_dbms_memory_pagecache_size: 512m
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*
+      NEO4J_dbms_security_procedures_allowlist: apoc.*
+      NEO4J_PLUGINS: '["apoc"]'
+    volumes:
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+      - neo4j-import:/var/lib/neo4j/import
+      - neo4j-plugins:/plugins
+    restart: unless-stopped
+    networks:
+      - business-network
+    healthcheck:
+      test: ["CMD", "wget", "-O", "/dev/null", "-q", "http://localhost:7474"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: business-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio-data:/data
+    restart: unless-stopped
+    networks:
+      - business-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: business-minio-init
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      /usr/bin/mc alias set local http://minio:9000 minioadmin minioadmin;
+      /usr/bin/mc mb local/business-files --ignore-existing;
+      /usr/bin/mc mb local/business-public --ignore-existing;
+      /usr/bin/mc anonymous set download local/business-public;
+      exit 0;
+      "
+    networks:
+      - business-network
+
+volumes:
+  postgresql-data:
+  redis-data:
+  neo4j-data:
+  neo4j-logs:
+  neo4j-import:
+  neo4j-plugins:
+  minio-data:
+
+networks:
+  business-network:
+    driver: bridge
+

@@ -1,0 +1,60 @@
+{
+  "tenant_id": "demo-school",
+  "student_id": "student-001",
+  "subject": "数学",
+  "grade": "九年级",
+  "exam_type": "中考",
+  "markdown": "1. 解方程 x² - 5x + 6 = 0。\n答案：x=2 或 x=3\n解析：将原式因式分解为 (x-2)(x-3)=0。\n\n2. 下列函数中，y 随 x 增大而增大的是（ ）\nA. y=-x\nB. y=2x+1\nC. y=-2x+3\nD. y=-x-1\n答案：B\n解析：一次函数中一次项系数大于 0 时，函数单调递增。",
+  "knowledge_candidates": [
+    {
+      "knowledge_point_id": "kp-quadratic-equation",
+      "name": "一元二次方程",
+      "keywords": ["解方程", "因式分解", "二次方程"],
+      "subject": "数学",
+      "grade": "九年级"
+    },
+    {
+      "knowledge_point_id": "kp-linear-function",
+      "name": "一次函数的性质",
+      "keywords": ["一次函数", "单调递增", "增大而增大"],
+      "subject": "数学",
+      "grade": "九年级"
+    }
+  ],
+  "recommendation_candidates": [
+    {
+      "question_id": "question-101",
+      "features": {
+        "knowledge_point_ids": ["kp-quadratic-equation"],
+        "difficulty_level": 3,
+        "similarity": 0.9,
+        "novelty": 0.8,
+        "prerequisite_ready": 0.9,
+        "estimated_duration_seconds": 180
+      }
+    },
+    {
+      "question_id": "question-102",
+      "features": {
+        "knowledge_point_ids": ["kp-linear-function"],
+        "difficulty_level": 2,
+        "similarity": 0.7,
+        "novelty": 0.9,
+        "prerequisite_ready": 1.0,
+        "estimated_duration_seconds": 90
+      }
+    }
+  ],
+  "student_profile": {
+    "completed_questions": 20,
+    "recent_accuracy": 0.65,
+    "previous_accuracy": 0.55,
+    "target_difficulty": 3,
+    "max_duration_seconds": 240,
+    "accuracy_by_knowledge": {
+      "kp-quadratic-equation": 0.4,
+      "kp-linear-function": 0.8
+    },
+    "recent_question_ids": []
+  }
+}

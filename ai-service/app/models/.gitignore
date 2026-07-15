@@ -1,0 +1,25 @@
+# Keep model metadata, ignore actual model weights and caches.
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.gguf
+*.model
+*.index
+*.arrow
+*.npy
+*.npz
+*.pkl
+*.joblib
+
+cache/
+snapshots/
+blobs/
+refs/
+downloads/
+
+!README.md
+!MODEL.md
+!.gitkeep

@@ -1,0 +1,44 @@
+{
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "codeLogin": "验证码登录",
+    "qrcodeLogin": "二维码登录",
+    "forgetPassword": "忘记密码"
+  },
+  "dashboard": {
+    "title": "概览",
+    "analytics": "分析页",
+    "workspace": "工作台"
+  },
+  "system": {
+    "title": "系统管理",
+    "user": "用户管理",
+    "role": "角色管理",
+    "dept": "部门管理",
+    "menu": "菜单管理",
+    "dict": "字典管理",
+    "operlog": "操作日志"
+  },
+  "preferences": {
+    "title": "个人中心"
+  },
+  "settings": {
+    "title": "系统配置",
+    "system": "系统设置",
+    "aiProvider": "AI供应商"
+  },
+  "questionBank": {
+    "title": "题库管理",
+    "list": "题目列表",
+    "import": "题库录入",
+    "knowledgePoint": "知识点列表",
+    "statistics": "统计分析"
+  },
+  "teaching": {
+    "title": "教学配置",
+    "termConfig": "学期日程",
+    "dailyPractice": "每日一练",
+    "chapterSchedule": "章节日历配置"
+  }
+}

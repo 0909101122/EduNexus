@@ -1,0 +1,93 @@
+# Development Configuration
+
+spring:
+  mvc:
+    async:
+      request-timeout: 600000  # 10分钟（用于长时间的OCR+AI处理）
+  
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/business_integration?currentSchema=business&timezone=Asia/Shanghai
+    username: business_user
+    password: business_password
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: BusinessHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 200
+          max-wait: -1ms
+          max-idle: 10
+          min-idle: 0
+  
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: 12345678
+
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: business-files
+  public-bucket: business-public
+
+# JWT 配置（直接在根级别，与 JwtUtil @Value 匹配）
+jwt:
+  # HS512 需要至少 512 位（64 字节）的密钥
+  secret: business-integration-secret-key-2025-hs512-requires-at-least-64-bytes-length-secret-key-for-security
+  expiration: 2592000  # 30 天 (30 * 24 * 60 * 60 秒) - 测试时使用较长期限
+
+business:
+  file:
+    storage-type: minio
+    local-path: /data/uploads
+    max-file-size: 100MB
+    allowed-extensions: jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,rar
+  
+  security:
+    jwt-secret: your-secret-key-change-this-in-production
+    jwt-expiration: 2592000  # 30 天 (30 * 24 * 60 * 60) - 开发环境延长有效期
+  
+  ai:
+    enabled: ${AI_ENABLED:false}
+    model: ${AI_MODEL:}
+    api-key: ${AI_API_KEY:}
+    api-url: ${AI_API_URL:}
+
+logging:
+  level:
+    # 开发环境日志配置
+    root: WARN
+    com.business.integration: INFO  # 业务代码使用 INFO 级别
+    com.business.integration.mapper: DEBUG  # SQL 日志使用 DEBUG
+    org.apache.ibatis: DEBUG
+    # ⭐ 屏蔽 Neo4j deprecation 警告（使用了已弃用的 id() 函数）
+    org.springframework.data.neo4j.cypher.deprecation: ERROR
+
+    # ========== 智能填空系统字段迁移 ==========
+    # 执行以下 SQL 添加新字段到 question 表：
+    # ALTER TABLE question ADD COLUMN fill_blank_type VARCHAR(50) COMMENT '填空题类型: SIMPLE_BLANK/UNIT_BLANK/MULTI_BLANK/MIXED_BLANK';
+    # ALTER TABLE question ADD COLUMN fill_blank_meta TEXT COMMENT '填空题元数据（JSON格式）';
+    # 
+    # 迁移脚本：backend/src/main/resources/db/migration/V1.0__Init_FillBlank_System.sql
+    # 
+    # 字段说明：
+    # - fill_blank_type: 用于区分填空题的类型，根据标准答案中的逗号和单位关键词自动判断
+    # - fill_blank_meta: 存储填空题的复杂结构（如各个空的位置、提示、类型等）
+

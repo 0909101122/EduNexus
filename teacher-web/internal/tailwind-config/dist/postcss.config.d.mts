@@ -1,0 +1,2 @@
+export * from "D:/business-integration/teacher-web/internal/tailwind-config/src/postcss.config.js";
+export { default } from "D:/business-integration/teacher-web/internal/tailwind-config/src/postcss.config.js";

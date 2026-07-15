@@ -1,0 +1,63 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${DB_HOST:prod-db-server}:${DB_PORT:5432}/${DB_NAME:business_integration}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: BusinessHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+  
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 200
+          max-wait: -1ms
+          max-idle: 10
+          min-idle: 0
+minio:
+  endpoint: ${MINIO_ENDPOINT}
+  access-key: ${MINIO_ACCESS_KEY}
+  secret-key: ${MINIO_SECRET_KEY}
+  bucket-name: business-files
+  public-bucket: business-public
+
+business:
+  file:
+    storage-type: minio
+    max-file-size: 100MB
+    allowed-extensions: jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,rar
+  
+  security:
+    jwt-secret: ${JWT_SECRET}
+    jwt-expiration: 86400
+  
+  ai:
+    enabled: ${AI_ENABLED:false}
+    model: ${AI_MODEL:}
+    api-key: ${AI_API_KEY}
+    api-url: ${AI_API_URL}
+
+logging:
+  level:
+    root: WARN
+    com.business.integration: INFO
+  file:
+    name: /var/log/business-integration/application.log
+    max-size: 50MB
+    max-history: 90
+
+knife4j:
+  enable: false

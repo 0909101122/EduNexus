@@ -1,0 +1,47 @@
+// Color Variables
+$primary-color: #fa2c19;
+$success-color: #1890ff;
+$warning-color: #faad14;
+$danger-color: #f5222d;
+$info-color: #909399;
+
+$text-color: #333333;
+$text-color-secondary: #666666;
+$text-color-placeholder: #999999;
+$text-color-disabled: #c0c4cc;
+
+$bg-color: #ffffff;
+$bg-color-page: #f7f8fa;
+$bg-color-overlay: rgba(0, 0, 0, 0.7);
+
+$border-color: #ebedf0;
+$border-color-light: #f0f0f0;
+
+// Size Variables
+$font-size-xs: 10px;
+$font-size-sm: 12px;
+$font-size-md: 14px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-circle: 50%;
+
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 20px;
+
+// Z-index
+$z-index-mask: 1000;
+$z-index-popup: 1010;
+$z-index-toast: 1020;
+$z-index-dialog: 1030;
+
+// Animation
+$animation-duration-base: 0.3s;
+$animation-duration-fast: 0.2s;
+$animation-duration-slow: 0.4s;

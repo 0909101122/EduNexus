@@ -1,0 +1,172 @@
+spring:
+  application:
+    name: business-integration
+  
+  profiles:
+    active: dev
+  
+  servlet:
+    multipart:
+      enabled: true
+      # ⚠️ 配置项 1：Spring Framework 层面的多部分文件上传限制
+      max-file-size: 200MB       # 单个文件最大大小（修改此处调整单文件限制）
+      max-request-size: 200MB    # 整个请求最大大小（修改此处调整请求总大小）
+  
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-DD HH:mm:ss
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+  
+  task:
+    execution:
+      pool:
+        core-size: 2
+        max-size: 5
+        queue-capacity: 100
+        thread-name-prefix: "async-task-"
+    scheduling:
+      pool:
+        size: 2
+        thread-name-prefix: "scheduled-task-"
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+# ⚠️ 配置项 2：应用层自定义文件上传限制
+file:
+  upload:
+    base-path: ${UPLOAD_BASE_PATH:C:/Users/TextLi/business-integration-uploads}
+    # ⭐ 说明：
+    # - 使用环境变量 UPLOAD_BASE_PATH 或默认用户主目录下的 business-integration-uploads
+    # - 自动使用绝对路径，确保 Spring Boot 能正确访问文件
+    # 可选值：
+    #   - Windows: C:\Users\YourName\business-integration-uploads
+    #   - Linux: /home/username/business-integration-uploads
+    #   - Mac: /Users/username/business-integration-uploads
+    # ⚠️ 题库录入文件大小限制（字节为单位）
+    # 默认：200MB (209715200 字节)
+    # 可选值：
+    #   - 10MB = 10485760 字节（只能上传小文件）
+    #   - 30MB = 31457280 字节（推荐值，平衡性能和功能）
+    #   - 50MB = 52428800 字节（支持较大文件）
+    #   - 100MB = 104857600 字节（支持大型文件，需要更多内存）
+    #   - 200MB = 209715200 字节（支持大型文件）
+    #   - 500MB = 524288000 字节（大型文件处理）
+    #   - 1GB = 1073741824 字节（超大文件处理）
+    max-file-size: 209715200  # 200MB - 修改此处调整题库录入文件大小限制
+    # 说明：
+    # - 100MB = 104857600 字节
+    # - 200MB = 209715200 字节
+    # - 500MB = 524288000 字节
+    # - 1GB = 1073741824 字节
+
+# PDF 转 Markdown 配置（MinerU API）
+pdf-convert:
+  mineru:
+    # 不在代码仓库中保存密钥；通过环境变量或系统配置表注入
+    apiKey: ${MINERU_API_KEY:}
+    serviceUrl: ${MINERU_SERVICE_URL:https://api.mineru.net}
+
+# MinerU 异步处理配置
+mineru:
+  # 公网服务器地址（用于生成上传文件的公网 URL）
+  # MinerU 云端需要能从该地址访问到上传文件；本地开发可用内网穿透地址注入。
+  public-url: ${MINERU_PUBLIC_URL:}
+  
+  # 回调 URL（任务完成后，MinerU 可以回调到此地址通知结果）
+  # 留空表示使用轮询方式查询结果
+  callback-url: ${MINERU_CALLBACK_URL:}
+
+# Python AI Service 边界配置
+# Java 主系统只负责业务编排；OCR结构化、知识点链接、推荐重排等 AI 能力逐步迁移到该服务。
+ai-service:
+  enabled: ${AI_SERVICE_ENABLED:false}
+  base-url: ${AI_SERVICE_BASE_URL:http://localhost:8000}
+  connect-timeout-ms: ${AI_SERVICE_CONNECT_TIMEOUT_MS:3000}
+  read-timeout-ms: ${AI_SERVICE_READ_TIMEOUT_MS:30000}
+  fallback-to-java: ${AI_SERVICE_FALLBACK_TO_JAVA:true}
+
+# JWT Configuration
+jwt:
+  secret: business-integration-secret-key-2025-very-long-secret-key-for-jwt-token
+  expiration: 86400
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.business.integration.entity
+  type-handlers-package: com.business.integration.common.handler
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    # 关闭 MyBatis SQL 日志输出，避免控制台日志过多
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: assign_id
+      logic-delete-field: deleted
+      logic-delete-value: true
+      logic-not-delete-value: false
+
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+    swagger-model-name: Entity Classes
+  
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  group-configs:
+    - group: 'System'
+      paths-to-match: '/system/**'
+    - group: 'Workflow'
+      paths-to-match: '/workflow/**'
+    - group: 'Business'
+      paths-to-match: '/business/**'
+
+logging:
+  level:
+    root: WARN
+    # ⚠️ 完全隐藏 Mapper 的 SQL 日志（只显示 ERROR）
+    com.business.integration.mapper: ERROR
+    # MyBatis SQL 日志用于调试
+    org.apache.ibatis: DEBUG
+    # 保留业务日志
+    com.business.integration.service: INFO
+    com.business.integration.controller: INFO
+    # Spring 框架静默
+    org.springframework: WARN
+    org.springframework.boot: WARN
+    org.springframework.web: WARN
+    org.springframework.data.neo4j: ERROR  # 隐藏 Neo4j 的 DefaultNeo4jIsNewStrategy 警告
+    # Hibernate 静默
+    org.hibernate: WARN
+    # HikariCP 静默
+    com.zaxxer.hikari: WARN
+  pattern:
+    console: '%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{50} - %msg%n'
+  file:
+    name: logs/sql.log
+    max-size: 10MB
+    max-history: 30
+
+recommendation:
+  subject-duration:
+    MATH:
+      fast-ratio: 0.2
+      slow-ratio: 3.0
+    ENGLISH:
+      fast-ratio: 0.5
+      slow-ratio: 2.0

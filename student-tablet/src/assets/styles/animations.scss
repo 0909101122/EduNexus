@@ -1,0 +1,633 @@
+// ==========================================
+// ✨ 学生端动画系统规范
+// ==========================================
+
+// ==========================================
+// 1️⃣ 基础过渡 Mixins
+// ==========================================
+
+@mixin transition($property: all, $duration: 300ms, $easing: ease-in-out) {
+  transition: $property $duration $easing;
+}
+
+@mixin transition-all($duration: 300ms, $easing: ease-in-out) {
+  @include transition(all, $duration, $easing);
+}
+
+// 快速过渡（UI 反馈）
+@mixin transition-fast {
+  @include transition(all, 150ms, ease-in-out);
+}
+
+// 缓慢过渡（重要变化）
+@mixin transition-slow {
+  @include transition(all, 500ms, ease-in-out);
+}
+
+// ==========================================
+// 2️⃣ 关键帧动画定义
+// ==========================================
+
+// 淡入动画
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// 淡出动画
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+// 滑入（从左）
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// 滑出（向左）
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+}
+
+// 滑入（从右）
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// 滑出（向右）
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+// 滑入（从上）
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 滑出（向上）
+@keyframes slideOutUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+// 滑入（从下）
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 缩放进入
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 缩放退出
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+// 弹跳进入
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 脉冲动画（心跳效果）
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+// 持续旋转
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// 进度条加载
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+// 闪烁
+@keyframes blink {
+  0%, 49%, 100% {
+    opacity: 1;
+  }
+  50%, 99% {
+    opacity: 0.3;
+  }
+}
+
+// 抖动
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-2px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(2px);
+  }
+}
+
+// 渐进彩虹
+@keyframes rainbow {
+  0% {
+    background-color: #ff0000;
+  }
+  20% {
+    background-color: #ff7f00;
+  }
+  40% {
+    background-color: #ffff00;
+  }
+  60% {
+    background-color: #00ff00;
+  }
+  80% {
+    background-color: #0000ff;
+  }
+  100% {
+    background-color: #8f00ff;
+  }
+}
+
+// 涟漪效果
+@keyframes ripple {
+  0% {
+    opacity: 1;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+// ==========================================
+// 3️⃣ 动画工具类
+// ==========================================
+
+// 淡入类
+.animate-fade-in {
+  animation: fadeIn 300ms ease-in-out forwards;
+}
+
+.animate-fade-in-slow {
+  animation: fadeIn 500ms ease-in-out forwards;
+}
+
+// 淡出类
+.animate-fade-out {
+  animation: fadeOut 300ms ease-in-out forwards;
+}
+
+// 滑入类
+.animate-slide-in-left {
+  animation: slideInLeft 300ms ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 300ms ease-out forwards;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 300ms ease-out forwards;
+}
+
+.animate-slide-in-down {
+  animation: slideInDown 300ms ease-out forwards;
+}
+
+// 缩放类
+.animate-scale-in {
+  animation: scaleIn 300ms ease-out forwards;
+}
+
+.animate-scale-out {
+  animation: scaleOut 300ms ease-in forwards;
+}
+
+// 弹跳类
+.animate-bounce-in {
+  animation: bounceIn 500ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+// 脉冲类
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+// 旋转类
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 2s linear infinite;
+}
+
+.animate-spin-fast {
+  animation: spin 0.5s linear infinite;
+}
+
+// 闪烁类
+.animate-blink {
+  animation: blink 1s ease-in-out infinite;
+}
+
+// 抖动类
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+// ==========================================
+// 4️⃣ 页面切换动画
+// ==========================================
+
+// Vue Router 转换动画
+.fade-enter-active,
+.fade-leave-active {
+  @include transition-all(300ms, ease-in-out);
+}
+
+.fade-enter-from {
+  opacity: 0;
+}
+
+.fade-leave-to {
+  opacity: 0;
+}
+
+// 滑动进入/退出
+.slide-enter-active,
+.slide-leave-active {
+  @include transition-all(300ms, ease-in-out);
+}
+
+.slide-enter-from {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+.slide-leave-to {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+// 缩放转换
+.scale-enter-active,
+.scale-leave-active {
+  @include transition-all(300ms, ease-in-out);
+}
+
+.scale-enter-from {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.scale-leave-to {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+// ==========================================
+// 5️⃣ 按钮交互动画
+// ==========================================
+
+@mixin button-active-animation {
+  @include transition-fast;
+  position: relative;
+  
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:hover {
+    @if (lightness($primary-color) < 50%) {
+      box-shadow: 0 4px 12px rgba($primary-color, 0.3);
+    } @else {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+// ==========================================
+// 6️⃣ 卡片进入动画（列表）
+// ==========================================
+
+.card-item-enter-active {
+  @include transition-all(300ms, ease-out);
+}
+
+.card-item-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+// 列表项逐个进入
+@for $i from 0 through 10 {
+  .card-item-enter-active:nth-child(#{$i}) {
+    animation-delay: #{$i * 50}ms;
+  }
+}
+
+// ==========================================
+// 7️⃣ 加载动画
+// ==========================================
+
+.loading-spinner {
+  @include transition-all;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-top-color: $primary-color;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+// 骨架屏加载动画
+.skeleton {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 50%,
+    #f0f0f0 100%
+  );
+  background-size: 200% 100%;
+  background-position: -200% 0;
+}
+
+// ==========================================
+// 8️⃣ 悬停效果
+// ==========================================
+
+@mixin hover-lift {
+  @include transition-fast;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+@mixin hover-scale {
+  @include transition-fast;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// ==========================================
+// 9️⃣ 输入框动画
+// ==========================================
+
+.input-focus {
+  @include transition(border-color, 200ms, ease-in-out);
+  
+  &:focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+}
+
+// ==========================================
+// 1️⃣0️⃣ 骨架屏（Skeleton Loading）
+// ==========================================
+
+.skeleton-item {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 50%,
+    #f0f0f0 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+
+  &.rounded {
+    border-radius: 8px;
+  }
+
+  &.circle {
+    border-radius: 50%;
+  }
+}
+
+// ==========================================
+// 1️⃣1️⃣ 提示动画
+// ==========================================
+
+.toast-enter-active,
+.toast-leave-active {
+  @include transition-all(300ms, ease-in-out);
+}
+
+.toast-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+// ==========================================
+// 1️⃣2️⃣ 通知条动画
+// ==========================================
+
+.notification-enter-active {
+  @include transition-all(300ms, ease-out);
+}
+
+.notification-enter-from {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+// ==========================================
+// 1️⃣3️⃣ 模态框动画
+// ==========================================
+
+.modal-enter-active,
+.modal-leave-active {
+  @include transition-all(300ms, ease-in-out);
+
+  .modal-content {
+    @include transition-all(300ms, ease-in-out);
+  }
+}
+
+.modal-enter-from {
+  opacity: 0;
+
+  .modal-content {
+    transform: scale(0.9);
+  }
+}
+
+.modal-leave-to {
+  opacity: 0;
+
+  .modal-content {
+    transform: scale(1.1);
+  }
+}
+
+// ==========================================
+// 1️⃣4️⃣ 成功/失败/警告动画
+// ==========================================
+
+.success-animation {
+  animation: bounceIn 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: $success-color;
+}
+
+.error-animation {
+  animation: shake 500ms ease-in-out;
+  color: $danger-color;
+}
+
+.warning-animation {
+  animation: pulse 1s ease-in-out infinite;
+  color: $warning-color;
+}
+
+// ==========================================
+// 1️⃣5️⃣ 禁用状态动画
+// ==========================================
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+// ==========================================
+// 1️⃣6️⃣ 渐进增强动画
+// ==========================================
+
+// 为不同设备启用不同级别的动画
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// 高性能设备启用更流畅动画
+@supports (backdrop-filter: blur(10px)) {
+  .high-perf-animation {
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+}

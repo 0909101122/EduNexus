@@ -1,0 +1,44 @@
+/* src/assets/main.css */
+
+:root {
+  --primary: #6c5ce7;
+  --primary-dark: #4834d4;
+  --accent: #fd79a8;
+  --bg-body: #f1f2f6;
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --text-main: #2d3436;
+  --text-light: #636e72;
+  --sidebar-w: 260px;
+  --success: #00b894;
+  --danger: #ff7675;
+  --warning: #f1c40f;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  color: var(--text-main);
+}
+
+/* 通用工具类：从 HTML 复制过来的 */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* 路由过渡动画 */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }

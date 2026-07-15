@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  ai-etcd:
+    image: quay.io/coreos/etcd:v3.5.14
+    container_name: business-ai-etcd
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+      - ETCD_SNAPSHOT_COUNT=50000
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    volumes:
+      - ai-etcd-data:/etcd
+    networks:
+      - business-ai-network
+    restart: unless-stopped
+
+  ai-minio:
+    image: minio/minio:latest
+    container_name: business-ai-minio
+    environment:
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+    command: minio server /minio_data --console-address ":9001"
+    ports:
+      - "9010:9000"
+      - "9011:9001"
+    volumes:
+      - ai-minio-data:/minio_data
+    networks:
+      - business-ai-network
+    restart: unless-stopped
+
+  milvus:
+    image: milvusdb/milvus:v2.4.0
+    container_name: business-ai-milvus
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_ENDPOINTS: ai-etcd:2379
+      MINIO_ADDRESS: ai-minio:9000
+    ports:
+      - "19531:19530"
+      - "9092:9091"
+    volumes:
+      - ai-milvus-data:/var/lib/milvus
+    depends_on:
+      - ai-etcd
+      - ai-minio
+    networks:
+      - business-ai-network
+    restart: unless-stopped
+
+  attu:
+    image: zilliz/attu:v2.4.12
+    container_name: business-ai-attu
+    environment:
+      - MILVUS_URL=milvus:19530
+    ports:
+      - "30000:3000"
+    depends_on:
+      - milvus
+    networks:
+      - business-ai-network
+    restart: unless-stopped
+
+volumes:
+  ai-etcd-data:
+    driver: local
+  ai-minio-data:
+    driver: local
+  ai-milvus-data:
+    driver: local
+
+networks:
+  business-ai-network:
+    driver: bridge
